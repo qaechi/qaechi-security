@@ -55,6 +55,25 @@ def test_same_spelling_same_placeholder_across_calls():
     assert table.mask("주민번호 9001011234567") == "주민번호 [RRN#3]"
 
 
+def test_a_known_number_is_replaced_without_its_label():
+    table = Pseudonymizer()
+    assert table.mask("110-123-456789") == "110-123-456789"
+    table.mask("계좌번호 110-123-456789")
+    assert table.mask("- account: 110-123-456789 (입금)") == "- account: [ACCOUNT#1] (입금)"
+    # Written without hyphens it is still that number, and comes back as it was written.
+    masked = table.mask("110123456789원이 아님")
+    assert masked == "[ACCOUNT#2]원이 아님"
+    assert table.restore(masked) == "110123456789원이 아님"
+    assert table.mask("9110123456789") == "9110123456789"
+
+
+def test_one_way_gives_one_placeholder_per_number():
+    table = Pseudonymizer()
+    text = "계좌번호 110-123-456789 (quote: 110123456789)"
+    assert table.mask(text, one_way=True) == "계좌번호 [ACCOUNT#1] (quote: 110123456789)"
+    assert table.mask(text, one_way=True) == "계좌번호 [ACCOUNT#1] (quote: [ACCOUNT#1])"
+
+
 @pytest.mark.parametrize("answer", [
     "[RRN 1]", "[RRN1]", "RRN#1", "[rrn#1]", "[RRN#1", "[ RRN#1 ]", "[RRN#2]", "[BRN#1]",
     "번호는 [RRN#1]과 [RRN#9]"])

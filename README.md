@@ -35,6 +35,11 @@ the number. `restore()` returns `None` when the answer holds a placeholder that 
 up (`[BRN 1]`, `[BRN#7]`); treat that answer as missing. The table lives in memory only and refuses
 to be pickled.
 
+Account and passport numbers are recognized by the label in front of them. Once the table has seen
+one, `mask()` replaces it everywhere, with or without the label. Pass every part of a document
+through `mask()` once before the pass whose result you send, so that mentions before the labeled one
+are covered too.
+
 ## Cover numbers before storing
 
 ```python
