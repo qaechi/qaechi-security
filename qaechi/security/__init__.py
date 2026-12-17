@@ -14,6 +14,6 @@ from .detect import DEFAULT_KINDS, KINDS, Match, find
 from .mask import mask
 from .pseudonym import Pseudonymizer
 
-__version__ = "0.0.0"  # x-release-please-version
+__version__ = "0.1.0"  # x-release-please-version
 
 __all__ = ["DEFAULT_KINDS", "KINDS", "Match", "Pseudonymizer", "find", "mask"]
