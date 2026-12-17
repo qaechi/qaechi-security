@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qaechi-security"
+version = "0.0.0"
+description = "Find Korean ID numbers, card numbers and secrets in document text, mask them, or swap them for placeholders before a model call."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Taeyong Kang" }]
+requires-python = ">=3.11"
+keywords = ["qaechi", "pii", "masking", "pseudonymization", "korean", "document-extraction", "llm"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Text Processing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<10",
+  "ruff==0.16.*",
+]
+
+[project.urls]
+Homepage = "https://qaechi.github.io/"
+Source = "https://github.com/qaechi/qaechi-security"
+Documentation = "https://qaechi.github.io/modules/"
+Issues = "https://github.com/qaechi/qaechi-security/issues"
+Changelog = "https://github.com/qaechi/qaechi-security/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["qaechi*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"qaechi.security" = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
